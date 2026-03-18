@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      tags:
+        - ${DOCKER_REGISTRY}/${REGISTRY_PROJECT}/dnsmasq:${BRANCH_NAME}
+        - ${DOCKER_REGISTRY}/${REGISTRY_PROJECT}/dnsmasq:${BRANCH_NAME}-${GIT_SHORT_SHA}
+        - ${DOCKER_REGISTRY}/${REGISTRY_PROJECT}/dnsmasq:latest
+    image: ${DOCKER_REGISTRY}/${REGISTRY_PROJECT}/dnsmasq:${BRANCH_NAME}-${GIT_SHORT_SHA}
+    container_name: dnsmasq
+    ports:
+      - "5353:53/udp"
+      - "5353:53/tcp"
+    volumes:
+      - ./etc/dnsmasq.conf:/etc/dnsmasq.conf:ro
+    restart: unless-stopped
